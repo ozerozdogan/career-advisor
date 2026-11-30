@@ -41,7 +41,7 @@ export async function POST(request: Request) {
     const validationResult = JobTitleSchema.safeParse(body.jobTitle);
 
     if (!validationResult.success) {
-      const errorMessage = validationResult.error.format()._errors.join(', ');
+      const errorMessage = validationResult.error.issues.map((issue) => issue.message).join(', ');
       return NextResponse.json(
         { message: errorMessage },
         { status: 400 }

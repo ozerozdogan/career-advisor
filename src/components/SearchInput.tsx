@@ -77,7 +77,7 @@ export default function SearchInput({ onSearch, isLoading }: SearchInputProps) {
       onSearch(result.data.jobTitle);
       setError(null);
     } else {
-      setError(result.error.errors[0]?.message || "Please enter a valid job title.");
+      setError(result.error.issues[0]?.message || "Please enter a valid job title.");
     }
   };
 

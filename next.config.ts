@@ -10,11 +10,9 @@ const nextConfig: NextConfig = {
     
     return config;
   },
-  experimental: {
-    turbo: {
-      resolveAlias: {
-        '*.json': '*.json',
-      },
+  turbopack: {
+    resolveAlias: {
+      '*.json': '*.json',
     },
   },
 };
